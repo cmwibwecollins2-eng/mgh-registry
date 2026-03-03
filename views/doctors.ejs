@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>👨‍⚕️ Doctors Management</h2>
+  <a href="/doctors/add" class="btn btn-primary">+ Add New Doctor</a>
+</div>
+
+<div class="table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Specialty</th>
+        <th>Contact</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (doctors.length === 0) { %>
+        <tr>
+          <td colspan="5" class="no-data">No doctors found. Add your first doctor!</td>
+        </tr>
+      <% } else { %>
+        <% doctors.forEach(doctor => { %>
+          <tr>
+            <td><%= doctor.id %></td>
+            <td><strong><%= doctor.name %></strong></td>
+            <td><%= doctor.specialty || 'Not specified' %></td>
+            <td><%= doctor.contact || 'Not provided' %></td>
+            <td class="actions">
+              <a href="/doctors/<%= doctor.id %>" class="btn btn-sm btn-info">View</a>
+              <a href="/doctors/<%= doctor.id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+              <form action="/doctors/<%= doctor.id %>?_method=DELETE" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this doctor?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/footer') %>

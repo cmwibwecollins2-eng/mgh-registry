@@ -1,0 +1,87 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>➕ Add New Patient - MBALA GENERAL HOSPITAL</h2>
+  <a href="/patients" class="btn btn-outline">← Back to Patients</a>
+</div>
+
+<div class="form-container">
+  <div class="hospital-card-header">
+    <h3>MBALA GENERAL HOSPITAL</h3>
+    <p>P.O.BOX 420059, CELL: 0962320121/0975217770, TEL: 420052/53</p>
+    <h4>HOSPITAL PATIENT ATTENDANCE CARD</h4>
+  </div>
+
+  <form action="/patients" method="POST" class="form-card">
+    <div class="form-group">
+      <label for="registration_no">REGISTRATION NO: <span class="required">*</span></label>
+      <input type="text" id="registration_no" name="registration_no" class="form-control" placeholder="Leave blank to auto-generate (REG-YYYY-NNNN)">
+      <small class="form-hint">Format: REG-YYYY-NNNN (e.g., REG-2026-0001)</small>
+    </div>
+
+    <div class="form-group">
+      <label for="name">NAME: <span class="required">*</span></label>
+      <input type="text" id="name" name="name" required class="form-control" placeholder="Enter patient's full name">
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="sex">SEX: <span class="required">*</span></label>
+        <select id="sex" name="sex" required class="form-control">
+          <option value="">Select Sex</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="age">AGE:</label>
+        <input type="number" id="age" name="age" class="form-control" placeholder="Age" min="0" max="150">
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="residential_address">RESIDENTIAL ADDRESS:</label>
+      <textarea id="residential_address" name="residential_address" class="form-control" rows="2" placeholder="Enter residential address"></textarea>
+    </div>
+    
+    <div class="form-group">
+      <label for="occupation">OCCUPATION:</label>
+      <input type="text" id="occupation" name="occupation" class="form-control" placeholder="Enter occupation">
+    </div>
+    
+    <div class="form-group">
+      <label for="nok_contact">NOK AND CONTACT:</label>
+      <textarea id="nok_contact" name="nok_contact" class="form-control" rows="2" placeholder="Next of Kin name and contact information"></textarea>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nrc">NRC:</label>
+        <input type="text" id="nrc" name="nrc" class="form-control" placeholder="National Registration Card number">
+      </div>
+      
+      <div class="form-group">
+        <label for="religion">RELIGION:</label>
+        <select id="religion" name="religion" class="form-control">
+          <option value="">Select Religion</option>
+          <option value="Christian">Christian</option>
+          <option value="Muslim">Muslim</option>
+          <option value="Hindu">Hindu</option>
+          <option value="Buddhist">Buddhist</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="phone_no">PHONE NO:</label>
+      <input type="text" id="phone_no" name="phone_no" class="form-control" placeholder="Phone number (e.g., 0962320121)">
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Register Patient</button>
+      <a href="/patients" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>📅 Appointment Details</h2>
+  <div class="header-actions">
+    <a href="/appointments/<%= appointment.id %>/edit" class="btn btn-warning">✏️ Edit</a>
+    <a href="/appointments" class="btn btn-outline">← Back to Appointments</a>
+  </div>
+</div>
+
+<div class="detail-container">
+  <div class="detail-card">
+    <div class="detail-section">
+      <h3>Appointment Information</h3>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>Appointment ID:</label>
+          <span><%= appointment.id %></span>
+        </div>
+        <div class="detail-item">
+          <label>Patient:</label>
+          <span><strong><%= appointment.patient_name %></strong></span>
+        </div>
+        <div class="detail-item">
+          <label>Doctor:</label>
+          <span><strong><%= appointment.doctor_name %></strong></span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="detail-section">
+      <h3>Schedule</h3>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>Date:</label>
+          <span><%= new Date(appointment.date).toLocaleDateString() %></span>
+        </div>
+        <div class="detail-item">
+          <label>Time:</label>
+          <span><%= appointment.time %></span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="detail-section">
+      <h3>Reason for Visit</h3>
+      <p><%= appointment.reason || 'Not specified' %></p>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

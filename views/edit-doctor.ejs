@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>✏️ Edit Doctor</h2>
+  <a href="/doctors/<%= doctor.id %>" class="btn btn-outline">← Back to Doctor</a>
+</div>
+
+<div class="form-container">
+  <form action="/doctors/<%= doctor.id %>?_method=PUT" method="POST" class="form-card">
+    <div class="form-group">
+      <label for="name">Doctor Name <span class="required">*</span></label>
+      <input type="text" id="name" name="name" required class="form-control" value="<%= doctor.name %>">
+    </div>
+    
+    <div class="form-group">
+      <label for="specialty">Specialty</label>
+      <input type="text" id="specialty" name="specialty" class="form-control" value="<%= doctor.specialty || '' %>" placeholder="e.g., Cardiology, Pediatrics, etc.">
+    </div>
+    
+    <div class="form-group">
+      <label for="contact">Contact Information</label>
+      <input type="text" id="contact" name="contact" class="form-control" value="<%= doctor.contact || '' %>">
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Update Doctor</button>
+      <a href="/doctors/<%= doctor.id %>" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+<%- include('partials/footer') %>

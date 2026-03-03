@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>👨‍⚕️ Doctor Details</h2>
+  <div class="header-actions">
+    <a href="/doctors/<%= doctor.id %>/edit" class="btn btn-warning">✏️ Edit</a>
+    <a href="/doctors" class="btn btn-outline">← Back to Doctors</a>
+  </div>
+</div>
+
+<div class="detail-container">
+  <div class="detail-card">
+    <div class="detail-section">
+      <h3>Doctor Information</h3>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>Doctor ID:</label>
+          <span><%= doctor.id %></span>
+        </div>
+        <div class="detail-item">
+          <label>Name:</label>
+          <span><strong><%= doctor.name %></strong></span>
+        </div>
+        <div class="detail-item">
+          <label>Specialty:</label>
+          <span><%= doctor.specialty || 'Not specified' %></span>
+        </div>
+        <div class="detail-item">
+          <label>Contact:</label>
+          <span><%= doctor.contact || 'Not provided' %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

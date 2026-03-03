@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Hospital Registry and Management System' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-content">
+      <h1>🏥 Electronic Registry Management System</h1>
+      <nav>
+        <a href="/" class="nav-link">Home</a>
+        <a href="/patients" class="nav-link">Patients</a>
+        <a href="/doctors" class="nav-link">Doctors</a>
+        <a href="/appointments" class="nav-link">Appointments</a>
+        <a href="/reports" class="nav-link">Reports</a>
+        <a href="/logout" class="nav-link logout">Logout</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <%- typeof body !== 'undefined' ? body : '' %>
+  </main>
+  <footer>
+    <p>&copy; <%= new Date().getFullYear() %> HRMS - Hospital Registry Management System</p>
+  </footer>
+  <script src="/js/app.js"></script>
+</body>
+</html>

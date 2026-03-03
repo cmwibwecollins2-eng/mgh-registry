@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title : 'Hospital Registry and Management System' %></title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Header Banner -->
+  <div class="header-banner">
+    <img src="/FLAG.jpg" alt="Zambia Flag" class="header-flag">
+    <div class="header-text">
+      <h1>Mbala General Hospital</h1>
+      <p>Hospital Registry Management System</p>
+    </div>
+    <img src="/MGHlogo.jpg" alt="MGH Logo" class="header-logo">
+  </div>
+
+  <!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="/MGHlogo.jpg" alt="MGH Logo" style="width: 80px; height: auto; margin-bottom: 10px; border-radius: 8px;">
+      <h1>Mbala General Hospital</h1>
+      <p class="sidebar-subtitle">Hospital Registry Management System</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-text">Home</span>
+      </a>
+      <a href="/patients" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span class="nav-text">Patients</span>
+      </a>
+      <a href="/doctors" class="nav-item">
+        <span class="nav-icon">👨‍⚕️</span>
+        <span class="nav-text">Doctors</span>
+      </a>
+      <a href="/appointments" class="nav-item">
+        <span class="nav-icon">📅</span>
+        <span class="nav-text">Appointments</span>
+      </a>
+      <a href="/reports" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Reports</span>
+      </a>
+      <div class="nav-divider"></div>
+      <a href="/logout" class="nav-item nav-item-logout">
+        <span class="nav-icon">🚪</span>
+        <span class="nav-text">Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Mobile Menu Toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content Wrapper -->
+  <div class="content-wrapper">
+    <main class="main-content">

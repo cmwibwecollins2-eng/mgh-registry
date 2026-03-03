@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy - Mbala General Hospital</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    .policy-container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    .policy-header {
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      color: white;
+      padding: 2.5rem;
+      border-radius: 0.75rem;
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    
+    .policy-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+      color: white;
+    }
+    
+    .policy-header p {
+      opacity: 0.9;
+      font-size: 1.1rem;
+    }
+    
+    .policy-card {
+      background: white;
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+      overflow: hidden;
+    }
+    
+    .policy-section {
+      padding: 2rem;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    
+    .policy-section:last-child {
+      border-bottom: none;
+    }
+    
+    .policy-section h2 {
+      color: #1f2937;
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 3px solid #2563eb;
+      display: inline-block;
+    }
+    
+    .policy-section p {
+      color: #4b5563;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      text-align: justify;
+    }
+    
+    .policy-section ul {
+      margin: 1rem 0;
+      padding-left: 1.5rem;
+    }
+    
+    .policy-section li {
+      color: #4b5563;
+      line-height: 1.8;
+      margin-bottom: 0.5rem;
+    }
+    
+    .policy-section strong {
+      color: #1f2937;
+    }
+    
+    .info-box {
+      background-color: #eff6ff;
+      border-left: 4px solid #2563eb;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      border-radius: 0 0.5rem 0.5rem 0;
+    }
+    
+    .info-box p {
+      margin: 0;
+    }
+    
+    .contact-box {
+      background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: 0.75rem;
+      margin-top: 2rem;
+    }
+    
+    .contact-box h3 {
+      color: white;
+      margin-bottom: 1rem;
+    }
+    
+    .contact-box p {
+      color: rgba(255, 255, 255, 0.9);
+      margin-bottom: 0.5rem;
+    }
+    
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      background-color: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 0.5rem;
+      font-weight: 500;
+      margin-top: 2rem;
+      transition: all 0.2s;
+    }
+    
+    .back-btn:hover {
+      background-color: #1e40af;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <img src="/MGHlogo.jpg" alt="MGH Logo" style="width: 80px; height: auto; margin-bottom: 10px; border-radius: 8px;">
+      <h1>Mbala General Hospital</h1>
+      <p class="sidebar-subtitle">Hospital Registry Management System</p>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="/" class="nav-item">
+        <span class="nav-icon">🏠</span>
+        <span class="nav-text">Home</span>
+      </a>
+      <a href="/patients" class="nav-item">
+        <span class="nav-icon">👥</span>
+        <span class="nav-text">Patients</span>
+      </a>
+      <a href="/doctors" class="nav-item">
+        <span class="nav-icon">👨‍⚕️</span>
+        <span class="nav-text">Doctors</span>
+      </a>
+      <a href="/appointments" class="nav-item">
+        <span class="nav-icon">📅</span>
+        <span class="nav-text">Appointments</span>
+      </a>
+      <a href="/reports" class="nav-item">
+        <span class="nav-icon">📊</span>
+        <span class="nav-text">Reports</span>
+      </a>
+      <div class="nav-divider"></div>
+      <a href="/logout" class="nav-item nav-item-logout">
+        <span class="nav-icon">🚪</span>
+        <span class="nav-text">Logout</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Mobile Menu Toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- Overlay for mobile -->
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Main Content Wrapper -->
+  <div class="content-wrapper">
+    <main class="main-content">
+      <div class="policy-container">
+        <div class="policy-header">
+          <h1>Privacy Policy</h1>
+          <p>Your privacy is important to us. Learn how we protect your information.</p>
+        </div>
+        
+        <div class="policy-card">
+          <div class="policy-section">
+            <h2>1. Introduction</h2>
+            <p>Mbala General Hospital is committed to protecting the privacy and security of our patients' information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Hospital Registry Management System (HRMS).</p>
+            <p>This policy applies to all users of our system, including patients, healthcare providers, hospital staff, and administrators. By using our system, you agree to the terms of this Privacy Policy.</p>
+          </div>
+          
+          <div class="policy-section">
+            <h2>2. Information We Collect</h2>
+            <p>We collect personal information that you provide to us, including but not limited to:</p>
+            <ul>
+              <li><strong>Patient Identification Information:</strong> Full name, date of birth, age, gender</li>
+              <li><strong>Contact Information:</strong> Phone number, email address, residential address</li>
+              <li><strong>National Registration:</strong> NRC numbers, passport numbers</li>
+              <li><strong>Medical Information:</strong> Medical history, diagnoses, treatment plans, prescriptions</li>
+              <li><strong>Next of Kin Information:</strong> Name, relationship, contact details</li>
+              <li><strong>Employment Information:</strong> Occupation, employer details</li>
+              <li><strong>Religious Information:</strong> Religious affiliation (optional)</li>
+            </ul>
+          </div>
+          
+          <div class="policy-section">
+            <h2>3. How We Use Your Information</h2>
+            <p>The information we collect is used for:</p>
+            <ul>
+              <li>Providing healthcare services and patient care</li>
+              <li>Managing patient registrations and appointments</li>
+              <li>Maintaining comprehensive medical records</li>
+              <li>Communication with patients and their families</li>
+              <li>Statistical analysis and hospital administration</li>
+              <li>Compliance with legal and regulatory requirements</li>
+              <li>Quality assurance and improvement of services</li>
+            </ul>
+          </div>
+          
+          <div class="policy-section">
+            <h2>4. Data Protection</h2>
+            <p>We implement appropriate technical and organizational security measures to protect your personal information:</p>
+            <ul>
+              <li><strong>Encryption:</strong> All data is encrypted in transit and at rest</li>
+              <li><strong>Access Controls:</strong> Role-based access to ensure information is only available to authorized personnel</li>
+              <li><strong>Regular Audits:</strong> Periodic security assessments and audits</li>
+              <li><strong>Staff Training:</strong> Regular training on data protection and confidentiality</li>
+              <li><strong>Backup Procedures:</strong> Regular secure backups of all data</li>
+            </ul>
+          </div>
+          
+          <div class="policy-section">
+            <h2>5. Data Sharing</h2>
+            <p>We may share your information with:</p>
+            <ul>
+              <li>Healthcare providers involved in your care</li>
+              <li>Authorized hospital staff with legitimate need</li>
+              <li>Regulatory authorities as required by law</li>
+              <li>Insurance companies (with patient consent)</li>
+              <li>Research institutions (anonymized data only)</li>
+            </ul>
+            <div class="info-box">
+              <p><strong>Note:</strong> We never sell your personal information to third parties.</p>
+            </div>
+          </div>
+          
+          <div class="policy-section">
+            <h2>6. Your Rights</h2>
+            <p>You have the following rights regarding your personal information:</p>
+            <ul>
+              <li><strong>Right to Access:</strong> You can request a copy of your personal data</li>
+              <li><strong>Right to Correction:</strong> You can request correction of inaccurate data</li>
+              <li><strong>Right to Deletion:</strong> You can request deletion of your data (subject to legal requirements)</li>
+              <li><strong>Right to Object:</strong> You can object to processing of your data</li>
+              <li><strong>Right to Data Portability:</strong> You can request your data in a structured format</li>
+              <li><strong>Right to Withdraw Consent:</strong> You can withdraw consent at any time</li>
+            </ul>
+          </div>
+          
+          <div class="policy-section">
+            <h2>7. Data Retention</h2>
+            <p>We retain your personal information for as long as necessary to fulfill the purposes for which we collected it, including for the purposes of satisfying any legal, accounting, or reporting requirements. Medical records are retained in accordance with Zambian health regulations.</p>
+          </div>
+          
+          <div class="policy-section">
+            <h2>8. Children's Privacy</h2>
+            <p>Our system collects information about minors (children under 18 years) only with parental or guardian consent and authorization. Parents or guardians have the right to review and request deletion of their child's information.</p>
+          </div>
+          
+          <div class="policy-section">
+            <h2>9. Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page and updating the "Last Updated" date. You are advised to review this Privacy Policy periodically for any changes.</p>
+          </div>
+          
+          <div class="policy-section">
+            <h2>10. Contact Us</h2>
+            <p>If you have any questions about this Privacy Policy or wish to exercise your rights, please contact us:</p>
+            <div class="contact-box">
+              <h3>Mbala General Hospital</h3>
+              <p>📍 Mbala Village, Mbala, Northern Province, Zambia</p>
+              <p>📞 Phone: +260 214 450 594</p>
+              <p>📬 PO Box 420059, Mbala</p>
+              <p>🕒 Monday - Friday: 8:00 AM - 6:00 PM</p>
+              <p>📧 Email: Mbala.GH@moh.gov.zm</p>
+            </div>
+          </div>
+        </div>
+        
+        <p style="text-align: center; color: #6b7280; margin-top: 1.5rem;">
+          <em>Last Updated: <%= new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) %></em>
+        </p>
+        

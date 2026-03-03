@@ -1,0 +1,32 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>Welcome to the Electronic Registry Management System</h2>
+  <p class="subtitle">Reducing paperwork, speeding up registration, preventing record loss, improving tracking, generating reports automatically, and ensuring secure storage.</p>
+</div>
+<div class="dashboard">
+  <div class="card">
+    <div class="card-icon">👥</div>
+    <h3>Patients</h3>
+    <p>Quick patient registration and tracking</p>
+    <a href="/patients" class="btn btn-primary">Manage Patients</a>
+  </div>
+  <div class="card">
+    <div class="card-icon">👨‍⚕️</div>
+    <h3>Doctors</h3>
+    <p>Doctor information management</p>
+    <a href="/doctors" class="btn btn-primary">Manage Doctors</a>
+  </div>
+  <div class="card">
+    <div class="card-icon">📅</div>
+    <h3>Appointments</h3>
+    <p>Schedule and track appointments</p>
+    <a href="/appointments" class="btn btn-primary">Manage Appointments</a>
+  </div>
+  <div class="card">
+    <div class="card-icon">📊</div>
+    <h3>Reports</h3>
+    <p>Generate automatic reports</p>
+    <a href="/reports" class="btn btn-primary">View Reports</a>
+  </div>
+</div>
+<%- include('partials/footer') %>

@@ -1,0 +1,167 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>👤 Patient Details - MBALA GENERAL HOSPITAL</h2>
+  <div class="header-actions">
+    <a href="/patients/<%= patient.id %>/edit" class="btn btn-warning">✏️ Edit</a>
+    <a href="/patients" class="btn btn-outline">← Back to Patients</a>
+  </div>
+</div>
+
+<div class="detail-container">
+  <div class="hospital-card-header">
+    <h3>MBALA GENERAL HOSPITAL</h3>
+    <p>P.O.BOX 420059, CELL: 0962320121/0975217770, TEL: 420052/53</p>
+    <h4>HOSPITAL PATIENT ATTENDANCE CARD</h4>
+  </div>
+
+  <div class="detail-card">
+    <div class="detail-section">
+      <h3>Admission Status</h3>
+      <div class="detail-grid">
+        <div class="detail-item full-width">
+          <label>Current Status:</label>
+          <% if (lastAdmission && !lastAdmission.discharged_at) { %>
+            <span><strong>ADMITTED</strong> (since <%= new Date(lastAdmission.admitted_at).toLocaleString() %>)</span>
+          <% } else if (lastAdmission && lastAdmission.discharged_at) { %>
+            <span><strong>NOT ADMITTED</strong> (last discharge: <%= new Date(lastAdmission.discharged_at).toLocaleString() %>)</span>
+          <% } else { %>
+            <span><strong>NO ADMISSION HISTORY</strong></span>
+          <% } %>
+        </div>
+        <% if (lastAdmission) { %>
+          <div class="detail-item full-width">
+            <label>Last Admission Reason:</label>
+            <span><%= lastAdmission.reason %></span>
+          </div>
+        <% } %>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <% if (lastAdmission && !lastAdmission.discharged_at) { %>
+          <form action="/patients/<%= patient.id %>/admissions/<%= lastAdmission.id %>/discharge" method="POST" class="form-card" style="box-shadow:none; padding:1rem;">
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label for="discharge_notes">Discharge notes (optional)</label>
+              <textarea id="discharge_notes" name="discharge_notes" class="form-control" rows="2" placeholder="Optional notes on discharge"></textarea>
+            </div>
+            <button type="submit" class="btn btn-danger">Discharge Patient</button>
+          </form>
+        <% } else { %>
+          <form action="/patients/<%= patient.id %>/admissions" method="POST" class="form-card" style="box-shadow:none; padding:1rem;">
+            <div class="form-group">
+              <label for="reason">Admission reason <span class="required">*</span></label>
+              <input id="reason" name="reason" class="form-control" required placeholder="Reason for admission (e.g., malaria, surgery, observation)">
+            </div>
+            <div class="form-group" style="margin-top:1rem;">
+              <label for="notes">Notes (optional)</label>
+              <textarea id="notes" name="notes" class="form-control" rows="2" placeholder="Optional notes"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary" style="margin-top:1rem;">Admit Patient</button>
+          </form>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Admission History</h3>
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Admitted At</th>
+              <th>Discharged At</th>
+              <th>Reason</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% if (!admissions || admissions.length === 0) { %>
+              <tr><td colspan="4" class="no-data">No admission history</td></tr>
+            <% } else { %>
+              <% admissions.forEach(a => { %>
+                <tr>
+                  <td><%= new Date(a.admitted_at).toLocaleString() %></td>
+                  <td><%= a.discharged_at ? new Date(a.discharged_at).toLocaleString() : '—' %></td>
+                  <td><%= a.reason %></td>
+                  <td><%= a.notes || '—' %></td>
+                </tr>
+              <% }); %>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Registration Information</h3>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>REGISTRATION NO:</label>
+          <span><strong><%= patient.registration_no || 'Not assigned' %></strong></span>
+        </div>
+        <div class="detail-item">
+          <label>Patient ID:</label>
+          <span><%= patient.id %></span>
+        </div>
+        <div class="detail-item">
+          <label>Registered On:</label>
+          <span><%= new Date(patient.created_at).toLocaleDateString() %></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Personal Information</h3>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>NAME:</label>
+          <span><strong><%= patient.name %></strong></span>
+        </div>
+        <div class="detail-item">
+          <label>SEX:</label>
+          <span><%= patient.sex || patient.gender || 'Not specified' %></span>
+        </div>
+        <div class="detail-item">
+          <label>AGE:</label>
+          <span><%= patient.age || 'Not specified' %></span>
+        </div>
+        <div class="detail-item">
+          <label>RELIGION:</label>
+          <span><%= patient.religion || 'Not specified' %></span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="detail-section">
+      <h3>Address & Contact</h3>
+      <div class="detail-grid">
+        <div class="detail-item full-width">
+          <label>RESIDENTIAL ADDRESS:</label>
+          <span><%= patient.residential_address || patient.address || 'Not provided' %></span>
+        </div>
+        <div class="detail-item">
+          <label>PHONE NO:</label>
+          <span><%= patient.phone_no || patient.contact || 'Not provided' %></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail-section">
+      <h3>Additional Information</h3>
+      <div class="detail-grid">
+        <div class="detail-item">
+          <label>OCCUPATION:</label>
+          <span><%= patient.occupation || 'Not specified' %></span>
+        </div>
+        <div class="detail-item">
+          <label>NRC:</label>
+          <span><%= patient.nrc || 'Not provided' %></span>
+        </div>
+        <div class="detail-item full-width">
+          <label>NOK AND CONTACT:</label>
+          <span><%= patient.nok_contact || 'Not provided' %></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

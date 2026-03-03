@@ -1,0 +1,91 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>📊 Reports & Statistics</h2>
+</div>
+
+<div class="report-summary">
+  <div class="stat-card">
+    <div class="stat-icon">👥</div>
+    <h3>Total Patients</h3>
+    <p class="stat-number"><%= patientCount %></p>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">👨‍⚕️</div>
+    <h3>Total Doctors</h3>
+    <p class="stat-number"><%= doctorCount %></p>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon">📅</div>
+    <h3>Total Appointments</h3>
+    <p class="stat-number"><%= appointmentCount %></p>
+  </div>
+</div>
+
+<div class="reports-section">
+  <div class="report-card">
+    <h3>Recent Patients</h3>
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Contact</th>
+            <th>Registered</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (recentPatients.length === 0) { %>
+            <tr>
+              <td colspan="4" class="no-data">No patients registered yet</td>
+            </tr>
+          <% } else { %>
+            <% recentPatients.forEach(patient => { %>
+              <tr>
+                <td><strong><%= patient.name %></strong></td>
+                <td><%= patient.age || 'N/A' %></td>
+                <td><%= patient.contact || 'N/A' %></td>
+                <td><%= new Date(patient.created_at).toLocaleDateString() %></td>
+              </tr>
+            <% }); %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <h3>Upcoming Appointments</h3>
+    <div class="table-container">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% if (upcomingAppointments.length === 0) { %>
+            <tr>
+              <td colspan="5" class="no-data">No upcoming appointments</td>
+            </tr>
+          <% } else { %>
+            <% upcomingAppointments.forEach(appointment => { %>
+              <tr>
+                <td><strong><%= appointment.patient_name %></strong></td>
+                <td><%= appointment.doctor_name %></td>
+                <td><%= new Date(appointment.date).toLocaleDateString() %></td>
+                <td><%= appointment.time %></td>
+                <td><%= appointment.reason || 'Not specified' %></td>
+              </tr>
+            <% }); %>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+<%- include('partials/footer') %>

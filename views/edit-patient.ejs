@@ -1,0 +1,86 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>✏️ Edit Patient - MBALA GENERAL HOSPITAL</h2>
+  <a href="/patients/<%= patient.id %>" class="btn btn-outline">← Back to Patient</a>
+</div>
+
+<div class="form-container">
+  <div class="hospital-card-header">
+    <h3>MBALA GENERAL HOSPITAL</h3>
+    <p>P.O.BOX 420059, CELL: 0962320121/0975217770, TEL: 420052/53</p>
+    <h4>HOSPITAL PATIENT ATTENDANCE CARD</h4>
+  </div>
+
+  <form action="/patients/<%= patient.id %>?_method=PUT" method="POST" class="form-card">
+    <div class="form-group">
+      <label for="registration_no">REGISTRATION NO: <span class="required">*</span></label>
+      <input type="text" id="registration_no" name="registration_no" required class="form-control" value="<%= patient.registration_no || '' %>">
+    </div>
+
+    <div class="form-group">
+      <label for="name">NAME: <span class="required">*</span></label>
+      <input type="text" id="name" name="name" required class="form-control" value="<%= patient.name %>">
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="sex">SEX: <span class="required">*</span></label>
+        <select id="sex" name="sex" required class="form-control">
+          <option value="">Select Sex</option>
+          <option value="Male" <%= (patient.sex === 'Male' || patient.gender === 'Male') ? 'selected' : '' %>>Male</option>
+          <option value="Female" <%= (patient.sex === 'Female' || patient.gender === 'Female') ? 'selected' : '' %>>Female</option>
+        </select>
+      </div>
+      
+      <div class="form-group">
+        <label for="age">AGE:</label>
+        <input type="number" id="age" name="age" class="form-control" value="<%= patient.age || '' %>" min="0" max="150">
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="residential_address">RESIDENTIAL ADDRESS:</label>
+      <textarea id="residential_address" name="residential_address" class="form-control" rows="2"><%= patient.residential_address || '' %></textarea>
+    </div>
+    
+    <div class="form-group">
+      <label for="occupation">OCCUPATION:</label>
+      <input type="text" id="occupation" name="occupation" class="form-control" value="<%= patient.occupation || '' %>">
+    </div>
+    
+    <div class="form-group">
+      <label for="nok_contact">NOK AND CONTACT:</label>
+      <textarea id="nok_contact" name="nok_contact" class="form-control" rows="2"><%= patient.nok_contact || '' %></textarea>
+    </div>
+    
+    <div class="form-row">
+      <div class="form-group">
+        <label for="nrc">NRC:</label>
+        <input type="text" id="nrc" name="nrc" class="form-control" value="<%= patient.nrc || '' %>">
+      </div>
+      
+      <div class="form-group">
+        <label for="religion">RELIGION:</label>
+        <select id="religion" name="religion" class="form-control">
+          <option value="">Select Religion</option>
+          <option value="Christian" <%= patient.religion === 'Christian' ? 'selected' : '' %>>Christian</option>
+          <option value="Muslim" <%= patient.religion === 'Muslim' ? 'selected' : '' %>>Muslim</option>
+          <option value="Hindu" <%= patient.religion === 'Hindu' ? 'selected' : '' %>>Hindu</option>
+          <option value="Buddhist" <%= patient.religion === 'Buddhist' ? 'selected' : '' %>>Buddhist</option>
+          <option value="Other" <%= patient.religion === 'Other' ? 'selected' : '' %>>Other</option>
+        </select>
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="phone_no">PHONE NO:</label>
+      <input type="text" id="phone_no" name="phone_no" class="form-control" value="<%= patient.phone_no || '' %>">
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">Update Patient</button>
+      <a href="/patients/<%= patient.id %>" class="btn btn-outline">Cancel</a>
+    </div>
+  </form>
+</div>
+<%- include('partials/footer') %>

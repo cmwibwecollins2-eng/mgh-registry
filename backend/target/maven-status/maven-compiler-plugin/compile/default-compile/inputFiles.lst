@@ -1,0 +1,9 @@
+H:\codes\HRMS\backend\src\main\java\com\hospital\registry\Application.java
+H:\codes\HRMS\backend\src\main\java\com\hospital\registry\controller\DashboardController.java
+H:\codes\HRMS\backend\src\main\java\com\hospital\registry\controller\PatientController.java
+H:\codes\HRMS\backend\src\main\java\com\hospital\registry\dto\DashboardStatsDTO.java
+H:\codes\HRMS\backend\src\main\java\com\hospital\registry\exception\ApiExceptionHandler.java
+H:\codes\HRMS\backend\src\main\java\com\hospital\registry\model\AdmissionHistory.java
+H:\codes\HRMS\backend\src\main\java\com\hospital\registry\model\Patient.java
+H:\codes\HRMS\backend\src\main\java\com\hospital\registry\repository\AdmissionHistoryRepository.java
+H:\codes\HRMS\backend\src\main\java\com\hospital\registry\repository\PatientRepository.java

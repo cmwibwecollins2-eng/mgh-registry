@@ -1,0 +1,59 @@
+<%- include('partials/header') %>
+<div class="page-header">
+  <h2>👥 Patients Management - MBALA GENERAL HOSPITAL</h2>
+  <a href="/patients/add" class="btn btn-primary">+ Add New Patient</a>
+</div>
+
+<form action="/patients" method="GET" class="search-form">
+  <div class="search-box">
+    <input type="text" name="search" placeholder="Search by name, registration no, phone, or NRC..." value="<%= search %>" class="search-input">
+    <button type="submit" class="btn btn-secondary">🔍 Search</button>
+    <% if (search) { %>
+      <a href="/patients" class="btn btn-outline">Clear</a>
+    <% } %>
+  </div>
+</form>
+
+<div class="table-container">
+  <table class="data-table">
+    <thead>
+      <tr>
+        <th>Reg. No</th>
+        <th>Name</th>
+        <th>Sex</th>
+        <th>Age</th>
+        <th>Phone No</th>
+        <th>NRC</th>
+        <th>Registered</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% if (patients.length === 0) { %>
+        <tr>
+          <td colspan="8" class="no-data">No patients found</td>
+        </tr>
+      <% } else { %>
+        <% patients.forEach(patient => { %>
+          <tr>
+            <td><strong><%= patient.registration_no || 'N/A' %></strong></td>
+            <td><strong><%= patient.name %></strong></td>
+            <td><%= patient.sex || patient.gender || 'N/A' %></td>
+            <td><%= patient.age || 'N/A' %></td>
+            <td><%= patient.phone_no || patient.contact || 'N/A' %></td>
+            <td><%= patient.nrc || 'N/A' %></td>
+            <td><%= new Date(patient.created_at).toLocaleDateString() %></td>
+            <td class="actions">
+              <a href="/patients/<%= patient.id %>" class="btn btn-sm btn-info">View</a>
+              <a href="/patients/<%= patient.id %>/edit" class="btn btn-sm btn-warning">Edit</a>
+              <form action="/patients/<%= patient.id %>?_method=DELETE" method="POST" style="display:inline;">
+                <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this patient?')">Delete</button>
+              </form>
+            </td>
+          </tr>
+        <% }); %>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+<%- include('partials/footer') %>
